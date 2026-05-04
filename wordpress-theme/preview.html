@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dakingo — Theme Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;font-size:16px;line-height:1.6;color:#1a1a1a;background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.menu-open{overflow:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none}
+button{cursor:pointer;border:none;background:none;font-family:inherit;font-size:inherit;color:inherit}
+
+/* ===== TOKENS ===== */
+:root{
+  --red:#E8192C;--red-dark:#c41424;--red-light:#fff0f0;
+  --text:#1a1a1a;--muted:#666;--light:#999;--border:#eee;
+  --white:#fff;--warm:#fffaf8;--star:#FFB800;
+  --r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:20px;--r-2xl:24px;--r-full:9999px;
+  --sh-sm:0 2px 8px rgba(0,0,0,.06);--sh-md:0 4px 16px rgba(0,0,0,.08);--sh-lg:0 8px 30px rgba(0,0,0,.1);
+  --sh-hover:0 12px 36px rgba(232,25,44,.15);
+  --t:.3s ease;--hh:72px;
+}
+
+/* ===== CONTAINER ===== */
+.container{max-width:1280px;margin:0 auto;padding:0 24px}
+
+/* ===== TYPOGRAPHY ===== */
+h1,h2,h3,h4{font-family:'Poppins',sans-serif;font-weight:800;color:#1a1a1a;line-height:1.15}
+h1{font-size:2.6rem}h2{font-size:1.9rem}h3{font-size:1.2rem}
+
+/* ===== BUTTONS ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 30px;border-radius:var(--r-full);font-family:'Poppins',sans-serif;font-weight:700;font-size:.9rem;border:2px solid transparent;transition:all var(--t);cursor:pointer;white-space:nowrap}
+.btn-red{background:var(--red);color:#fff;border-color:var(--red)}
+.btn-red:hover{background:var(--red-dark);border-color:var(--red-dark);transform:translateY(-2px);box-shadow:var(--sh-hover)}
+.btn-white{background:#fff;color:var(--red);border-color:#fff}
+.btn-white:hover{background:transparent;color:#fff;transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--red);border-color:var(--red)}
+.btn-outline:hover{background:var(--red);color:#fff;transform:translateY(-2px)}
+
+/* ===== HEADER ===== */
+.site-header{position:sticky;top:0;left:0;right:0;z-index:1000;height:var(--hh);background:#fff;box-shadow:var(--sh-sm);transition:all var(--t)}
+.header-inner{max-width:1280px;margin:0 auto;padding:0 24px;height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.site-title{font-family:'Poppins',sans-serif;font-weight:800;font-size:1.8rem;color:var(--red)}
+.nav-menu{display:flex;align-items:center;gap:4px}
+.nav-menu a{font-family:'Poppins',sans-serif;font-weight:600;font-size:.88rem;color:#1a1a1a;padding:7px 15px;border-radius:var(--r-full);transition:all .2s}
+.nav-menu a:hover,.nav-menu .active a{color:var(--red);background:var(--red-light)}
+.header-search{display:flex;align-items:center;background:#f5f5f5;border-radius:var(--r-full);padding:7px 16px;gap:8px;cursor:pointer}
+.header-search span{font-size:.85rem;color:#aaa}
+.header-actions{display:flex;align-items:center;gap:6px}
+.icon-btn{width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:all .2s;color:#333;position:relative}
+.icon-btn:hover{background:var(--red-light);color:var(--red)}
+.cart-count{position:absolute;top:-2px;right:-2px;background:var(--red);color:#fff;font-size:.62rem;font-weight:700;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.hamburger{display:none;flex-direction:column;gap:5px;width:38px;height:38px;padding:9px;justify-content:center}
+.ham-line{display:block;width:22px;height:2px;background:#1a1a1a;border-radius:2px;transition:all var(--t)}
+body.menu-open .ham-line:nth-child(1){transform:translateY(7px) rotate(45deg)}
+body.menu-open .ham-line:nth-child(2){opacity:0}
+body.menu-open .ham-line:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ===== MOBILE MENU ===== */
+.mobile-overlay{position:fixed;top:0;right:0;bottom:0;width:300px;background:#fff;z-index:999;transform:translateX(110%);transition:transform var(--t);box-shadow:-4px 0 24px rgba(0,0,0,.12);overflow-y:auto}
+.mobile-overlay.open{transform:translateX(0)}
+.mobile-inner{padding:70px 24px 40px}
+.mobile-close{position:absolute;top:18px;right:18px;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#f5f5f5}
+.mobile-nav a{display:block;padding:15px 0;font-family:'Poppins',sans-serif;font-weight:700;font-size:1.05rem;border-bottom:1px solid #f0f0f0;color:#1a1a1a;transition:color .2s}
+.mobile-nav a:hover{color:var(--red)}
+.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:998;opacity:0;visibility:hidden;transition:all var(--t)}
+body.menu-open .backdrop{opacity:1;visibility:visible}
+
+/* ===== HERO ===== */
+.hero{background:var(--red);padding:72px 0 60px;overflow:hidden;position:relative;min-height:480px}
+.hero::before{content:'';position:absolute;bottom:-80px;left:-80px;width:320px;height:320px;background:rgba(255,255,255,.07);border-radius:50%}
+.hero::after{content:'';position:absolute;top:-60px;right:-60px;width:220px;height:220px;background:rgba(255,255,255,.05);border-radius:50%}
+.hero-inner{display:flex;align-items:center;gap:48px;position:relative;z-index:2}
+.hero-content{flex:1;max-width:540px}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.18);color:#fff;padding:5px 18px;border-radius:var(--r-full);font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:18px}
+.hero-title{font-family:'Poppins',sans-serif;font-weight:800;font-size:2.8rem;color:#fff;line-height:1.1;margin-bottom:16px}
+.hero-desc{color:rgba(255,255,255,.85);font-size:1rem;margin-bottom:28px;max-width:460px;line-height:1.65}
+.hero-image{flex:1;max-width:500px;position:relative}
+.hero-img-box{aspect-ratio:1/.85;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.08));border-radius:var(--r-2xl);display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px;box-shadow:0 24px 60px rgba(0,0,0,.18)}
+.hi{border-radius:var(--r-lg)}
+
+/* ===== CATEGORIES ===== */
+.categories{padding:60px 0;background:#fff}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;gap:12px;flex-wrap:wrap}
+.section-head h2{font-size:1.5rem}
+.cats-row{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;justify-content:center;flex-wrap:wrap}
+.cats-row::-webkit-scrollbar{display:none}
+.cat-pill{display:flex;flex-direction:column;align-items:center;cursor:pointer;text-decoration:none;flex-shrink:0;transition:all var(--t)}
+.cat-img{width:110px;height:90px;border-radius:var(--r-lg) var(--r-lg) 0 0;overflow:hidden;transition:transform var(--t)}
+.cat-label{display:block;width:110px;padding:7px 0;text-align:center;font-family:'Poppins',sans-serif;font-weight:700;font-size:.8rem;color:#fff;background:var(--red);border-radius:0 0 var(--r-lg) var(--r-lg)}
+.cat-pill:hover .cat-img{transform:translateY(-4px)}
+.cat-pill:hover .cat-label,.cat-pill.active .cat-label{background:var(--red-dark)}
+
+/* ===== PRODUCTS ===== */
+.products{padding:60px 0;background:var(--warm)}
+.products-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.p-card{background:#fff;border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--sh-sm);transition:all var(--t)}
+.p-card:hover{transform:translateY(-4px);box-shadow:var(--sh-hover)}
+.p-card-img{aspect-ratio:1/1;position:relative;overflow:hidden}
+.p-card-img-inner{width:100%;height:100%}
+.p-wish{position:absolute;top:10px;right:10px;width:30px;height:30px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:var(--sh-sm);cursor:pointer;border:none;transition:all .2s}
+.p-wish:hover{background:var(--red)}
+.p-wish:hover svg{stroke:#fff;fill:#fff}
+.p-wish svg{width:14px;height:14px;stroke:#999;fill:none;stroke-width:2;transition:all .2s}
+.p-body{padding:13px 14px 14px;position:relative}
+.p-name{font-family:'Poppins',sans-serif;font-weight:700;font-size:.88rem;color:#1a1a1a;margin-bottom:6px;line-height:1.3}
+.p-name a{color:inherit}
+.p-stars{display:flex;gap:2px;margin-bottom:7px}
+.p-stars svg{width:13px;height:13px}
+.star-f{fill:var(--star);stroke:var(--star)}
+.star-e{fill:none;stroke:#ddd;stroke-width:1.5}
+.p-price{display:flex;align-items:baseline;gap:7px}
+.p-curr{font-family:'Poppins',sans-serif;font-weight:700;font-size:1.05rem;color:var(--red)}
+.p-old{font-size:.78rem;color:#bbb;text-decoration:line-through}
+.p-cart{position:absolute;bottom:14px;right:14px;width:30px;height:30px;background:var(--red);color:#fff;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;border:none;cursor:pointer;transition:background .2s}
+.p-cart:hover{background:var(--red-dark)}
+.p-cart svg{width:14px;height:14px}
+
+/* ===== PROMISE ===== */
+.promise{padding:60px 0;background:var(--red-light)}
+.promise-box{background:#fff;border-radius:var(--r-2xl);padding:44px 40px;box-shadow:var(--sh-sm)}
+.promise-box h2{text-align:center;margin-bottom:36px;color:var(--red)}
+.promise-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.p-item{display:flex;flex-direction:column;align-items:center;text-align:center}
+.p-icon{width:56px;height:56px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.p-icon svg{width:44px;height:44px;stroke:#1a1a1a;fill:none;stroke-width:1.5}
+.p-title{font-family:'Poppins',sans-serif;font-weight:700;font-size:.9rem;margin-bottom:4px}
+.p-desc{font-size:.82rem;color:var(--muted);max-width:160px}
+
+/* ===== CTA ===== */
+.cta{padding:48px 0}
+.cta-box{background:var(--red-light);border-radius:var(--r-2xl);padding:44px 52px;display:flex;align-items:center;gap:44px}
+.cta-ticket{flex-shrink:0;width:200px;height:150px;background:var(--red);border-radius:var(--r-xl);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(232,25,44,.3);position:relative}
+.cta-ticket::before,.cta-ticket::after{content:'';position:absolute;width:22px;height:22px;background:var(--red-light);border-radius:50%}
+.cta-ticket::before{left:-11px;top:50%;transform:translateY(-50%)}
+.cta-ticket::after{right:-11px;top:50%;transform:translateY(-50%)}
+.cta-ticket span{font-family:'Poppins',sans-serif;font-weight:800;font-size:1.15rem;color:#fff;text-align:center;line-height:1.25;padding:0 16px}
+.cta-text h2{margin-bottom:10px;font-size:1.6rem}
+.cta-text p{color:var(--muted);margin-bottom:20px;font-size:.95rem}
+
+/* ===== INSTAGRAM ===== */
+.insta{padding:60px 0 80px}
+.insta-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.insta-head h2{font-size:1.5rem}
+.insta-socials{display:flex;gap:10px}
+.insta-socials a{width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--red-light);color:var(--red);transition:all .2s}
+.insta-socials a:hover{background:var(--red);color:#fff}
+.insta-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;border-radius:var(--r-lg);overflow:hidden}
+.insta-item{aspect-ratio:1/1;position:relative;overflow:hidden;cursor:pointer}
+.insta-item:hover .insta-overlay{opacity:1}
+.insta-item:hover .insta-play{opacity:1}
+.insta-overlay{position:absolute;inset:0;background:rgba(232,25,44,.7);opacity:0;transition:opacity var(--t)}
+.insta-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:2;opacity:0;transition:opacity var(--t);color:#fff}
+
+/* ===== FOOTER ===== */
+.site-footer{background:var(--red);color:#fff}
+.footer-main{padding:56px 0 0}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px}
+.f-logo{font-family:'Poppins',sans-serif;font-weight:800;font-size:1.75rem;display:inline-block;margin-bottom:14px;color:#fff}
+.f-desc{color:rgba(255,255,255,.7);font-size:.88rem;line-height:1.65;margin-bottom:20px}
+.f-heading{font-family:'Poppins',sans-serif;font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:18px;color:#fff}
+.f-links li{margin-bottom:10px}
+.f-links a{color:rgba(255,255,255,.7);font-size:.88rem;transition:color .2s}
+.f-links a:hover{color:#fff}
+.newsletter{display:flex;border-radius:var(--r-sm);overflow:hidden;border:1px solid rgba(255,255,255,.2)}
+.newsletter input{flex:1;padding:11px 14px;border:none;background:rgba(255,255,255,.1);color:#fff;font-size:.83rem;outline:none}
+.newsletter input::placeholder{color:rgba(255,255,255,.45)}
+.newsletter button{padding:11px 18px;background:#fff;color:var(--red);font-weight:700;font-size:.82rem;border:none;cursor:pointer;white-space:nowrap;font-family:'Poppins',sans-serif;transition:background .2s}
+.newsletter button:hover{background:rgba(255,255,255,.9)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.15);margin-top:36px;padding:18px 0}
+.footer-bottom .container{display:flex;justify-content:space-between;align-items:center}
+.footer-bottom p,.footer-bottom span{font-size:.82rem;color:rgba(255,255,255,.55)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1080px){
+  .products-grid{grid-template-columns:repeat(3,1fr)}
+  .promise-grid{grid-template-columns:repeat(2,1fr);gap:20px}
+  .footer-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  .main-navigation,.header-search{display:none}
+  .hamburger{display:flex}
+  .hero-inner{flex-direction:column;text-align:center}
+  .hero-title{font-size:2rem}
+  .hero-desc{margin:0 auto 24px}
+  .hero-image{max-width:340px;margin:0 auto}
+  .products-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .insta-grid{grid-template-columns:repeat(3,1fr)}
+  .cta-box{flex-direction:column;text-align:center;padding:32px 20px}
+  .cta-text p{margin:0 auto 20px}
+  h1{font-size:1.9rem}h2{font-size:1.5rem}
+}
+@media(max-width:480px){
+  .cats-row{justify-content:flex-start;flex-wrap:nowrap}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom .container{flex-direction:column;gap:6px;text-align:center}
+  .products-grid{grid-template-columns:repeat(2,1fr)}
+  .promise-grid{grid-template-columns:1fr 1fr;gap:16px}
+  .promise-box{padding:28px 16px}
+  .insta-grid{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- ====== TOP BAR ====== -->
+<div style="background:var(--red);color:rgba(255,255,255,.9);text-align:center;font-size:.78rem;padding:7px 0;font-family:'Inter',sans-serif;">Free Eagle brary E-commerce Homepage</div>
+
+<!-- ====== HEADER ====== -->
+<header class="site-header" id="masthead">
+  <div class="header-inner">
+    <a href="#" class="site-title">Dakingo</a>
+    <nav class="main-navigation">
+      <ul class="nav-menu">
+        <li class="active"><a href="#">Home</a></li>
+        <li><a href="#">Product <svg style="display:inline;vertical-align:middle" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></a></li>
+        <li><a href="#">Reources <svg style="display:inline;vertical-align:middle" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></a></li>
+        <li><a href="#">Contact <svg style="display:inline;vertical-align:middle" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></a></li>
+      </ul>
+    </nav>
+    <div class="header-search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>Search</span>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
+      <button class="icon-btn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      <button class="icon-btn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+      <button class="icon-btn" style="position:relative;">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span class="cart-count">1</span>
+      </button>
+      <button class="hamburger icon-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">
+        <span class="ham-line"></span><span class="ham-line"></span><span class="ham-line"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Menu -->
+<div class="backdrop" id="backdrop"></div>
+<div class="mobile-overlay" id="mobileMenu">
+  <div class="mobile-inner">
+    <button class="mobile-close" id="menuClose">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <nav class="mobile-nav">
+      <a href="#">Home</a><a href="#">Product</a><a href="#">Resources</a><a href="#">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<!-- ====== HERO ====== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <span class="hero-badge">Welcome to Our Bakery</span>
+        <h1 class="hero-title">Dakingo's Ultimate<br>Chocolate Dream!</h1>
+        <p class="hero-desc">Indulge in pure cocoa bliss!</p>
+        <a href="#" class="btn btn-white">Shop Now</a>
+      </div>
+      <div class="hero-image">
+        <div class="hero-img-box">
+          <div class="hi" style="background:linear-gradient(135deg,#4a2c17,#7d4e33);aspect-ratio:1/1.1;"></div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="hi" style="background:linear-gradient(135deg,#fef3e2,#e8d0a8);flex:1;"></div>
+            <div class="hi" style="background:linear-gradient(135deg,#fff9e6,#ffe8a0);flex:1;"></div>
+          </div>
+          <div class="hi" style="background:linear-gradient(135deg,#2d1a0e,#5a3420);aspect-ratio:1/0.6;grid-column:1/-1;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CATEGORIES ====== -->
+<section class="categories">
+  <div class="container">
+    <div class="section-head"><h2>Menu: What will you wish for?</h2></div>
+    <div class="cats-row" id="catsRow">
+      <a href="#" class="cat-pill active" data-cat>
+        <div class="cat-img" style="background:linear-gradient(135deg,#fff0f0,#ffd6d6);"></div>
+        <span class="cat-label">Classic</span>
+      </a>
+      <a href="#" class="cat-pill" data-cat>
+        <div class="cat-img" style="background:linear-gradient(135deg,#fff5e6,#ffe0cc);"></div>
+        <span class="cat-label">Classic</span>
+      </a>
+      <a href="#" class="cat-pill" data-cat>
+        <div class="cat-img" style="background:linear-gradient(135deg,#fef3e2,#e8d6b8);"></div>
+        <span class="cat-label">Gourmet</span>
+      </a>
+      <a href="#" class="cat-pill" data-cat>
+        <div class="cat-img" style="background:linear-gradient(135deg,#f5fff5,#d6f5d6);"></div>
+        <span class="cat-label">Designer</span>
+      </a>
+      <a href="#" class="cat-pill" data-cat>
+        <div class="cat-img" style="background:linear-gradient(135deg,#fff0f0,#ffc4c4);"></div>
+        <span class="cat-label">Desserts</span>
+      </a>
+      <a href="#" class="cat-pill" data-cat>
+        <div class="cat-img" style="background:linear-gradient(135deg,#f5f0ff,#e0d6f5);"></div>
+        <span class="cat-label">Cookies</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ====== BESTSELLERS ====== -->
+<section class="products">
+  <div class="container">
+    <div class="section-head">
+      <h2>India Loves: Bestsellers from across the country</h2>
+      <a href="#" style="display:inline-flex;align-items:center;gap:6px;color:var(--red);font-weight:600;font-size:.85rem;padding:7px 18px;border:2px solid var(--red);border-radius:9999px;transition:all .3s">View All</a>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+</section>
+
+<!-- ====== PROMISE ====== -->
+<section class="promise">
+  <div class="container">
+    <div class="promise-box">
+      <h2>Our Promise</h2>
+      <div class="promise-grid">
+        <div class="p-item">
+          <div class="p-icon"><svg viewBox="0 0 64 64"><rect x="2" y="38" width="60" height="14" rx="4"/><path d="M10 38L18 16h28l8 22"/><path d="M22 38V28a10 10 0 0 1 20 0v10"/><circle cx="32" cy="26" r="3"/></svg></div>
+          <p class="p-title">On-Time Delivery</p><p class="p-desc">Always on time, always fresh</p>
+        </div>
+        <div class="p-item">
+          <div class="p-icon"><svg viewBox="0 0 64 64"><rect x="16" y="8" width="32" height="48" rx="3"/><line x1="24" y1="20" x2="40" y2="20"/><line x1="24" y1="28" x2="40" y2="28"/><line x1="24" y1="36" x2="34" y2="36"/><path d="M36 44l4 4 8-8"/></svg></div>
+          <p class="p-title">500+ Designs</p><p class="p-desc">Unique cakes for every occasion</p>
+        </div>
+        <div class="p-item">
+          <div class="p-icon"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26"/><path d="M32 14v18l14 9"/></svg></div>
+          <p class="p-title">2 Cr+ Orders</p><p class="p-desc">Trusted by millions</p>
+        </div>
+        <div class="p-item">
+          <div class="p-icon"><svg viewBox="0 0 64 64"><path d="M32 6C20 6 10 16 10 28c0 16 22 30 22 30s22-14 22-30C54 16 44 6 32 6z"/><circle cx="32" cy="28" r="8"/></svg></div>
+          <p class="p-title">Baked Fresh</p><p class="p-desc">100% fresh ingredients</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CTA ====== -->
+<section class="cta">
+  <div class="container">
+    <div class="cta-box">
+      <div class="cta-ticket"><span>The Magical<br>Ticket</span></div>
+      <div class="cta-text">
+        <h2>The Magical Ticket</h2>
+        <p>Indulge in pure cocoa bliss!</p>
+        <a href="#" class="btn btn-red">UNLOCK NOW</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== INSTAGRAM ====== -->
+<section class="insta">
+  <div class="container">
+    <div class="insta-head">
+      <h2>What's In Your Heart?</h2>
+      <div class="insta-socials">
+        <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+      </div>
+    </div>
+    <div class="insta-grid">
+      <div class="insta-item"><div style="width:100%;height:100%;background:linear-gradient(135deg,#3d2114,#6b3a2a);"></div><div class="insta-overlay"></div><div class="insta-play"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div>
+      <div class="insta-item"><div style="width:100%;height:100%;background:linear-gradient(135deg,#4a2c17,#7d4e33);"></div><div class="insta-overlay"></div><div class="insta-play"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div>
+      <div class="insta-item"><div style="width:100%;height:100%;background:linear-gradient(135deg,#2d1a0e,#5a3420);"></div><div class="insta-overlay"></div><div class="insta-play"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div>
+      <div class="insta-item"><div style="width:100%;height:100%;background:linear-gradient(135deg,#4a3728,#7d5e4a);"></div><div class="insta-overlay"></div><div class="insta-play"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div>
+      <div class="insta-item"><div style="width:100%;height:100%;background:linear-gradient(135deg,#3d2114,#8b5e3c);"></div><div class="insta-overlay"></div><div class="insta-play"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer class="site-footer">
+  <div class="footer-main">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <span class="f-logo">Dakingo</span>
+          <p class="f-desc">Sign up to our newsletter email ats and thy panawelor and ermrn.</p>
+          <form class="newsletter" onsubmit="return false">
+            <input type="email" placeholder="Enter email address">
+            <button type="submit">Sign Up</button>
+          </form>
+        </div>
+        <div>
+          <h4 class="f-heading">Newsletter</h4>
+          <ul class="f-links">
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Career</a></li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="f-heading">Categories</h4>
+          <ul class="f-links">
+            <li><a href="#">About</a></li>
+            <li><a href="#">Cookies</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Results</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="f-heading">Links</h4>
+          <ul class="f-links">
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Terms &amp; Conditions</a></li>
+            <li><a href="#">Site Map</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <p>Copyright, 2026. Dakingo, Itrond</p>
+      <span>www.coago.com</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* --- Products --- */
+  var items=[
+    {name:'Chocolate Truffle',price:'₹195',old:'₹400',rating:4.9,bg:'linear-gradient(135deg,#3d2114,#6b3a2a)'},
+    {name:'Choco Chip',       price:'₹250',old:'₹600',rating:4.9,bg:'linear-gradient(135deg,#4a2c17,#7d4e33)'},
+    {name:'Tropical Fruit',  price:'₹260',old:'₹600',rating:4.5,bg:'linear-gradient(135deg,#fff5e6,#ffe0b2)'},
+    {name:'Butterscotch',    price:'₹250',old:'₹950',rating:4.8,bg:'linear-gradient(135deg,#f5e6d0,#e8d0a8)'},
+    {name:'Pineapple',       price:'$200',old:'$300', rating:4.9,bg:'linear-gradient(135deg,#fff9e6,#ffe8a0)'},
+  ];
+  var g=document.getElementById('productsGrid');
+  if(g) items.forEach(function(p){
+    var f=Math.floor(p.rating), stars='';
+    for(var i=0;i<f;i++) stars+='<svg class="star-f" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>';
+    for(var j=f;j<5;j++) stars+='<svg class="star-e" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>';
+    var d=document.createElement('div');
+    d.className='p-card';
+    d.innerHTML='<div class="p-card-img"><div class="p-card-img-inner" style="background:'+p.bg+';"></div>'
+      +'<button class="p-wish"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button></div>'
+      +'<div class="p-body"><h3 class="p-name"><a href="#">'+p.name+'</a></h3>'
+      +'<div class="p-stars">'+stars+'</div>'
+      +'<div class="p-price"><span class="p-curr">'+p.price+'</span><span class="p-old">'+p.old+'</span></div>'
+      +'<button class="p-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></button>'
+      +'</div>';
+    g.appendChild(d);
+  });
+
+  /* --- Mobile Menu --- */
+  var btn=document.getElementById('menuBtn');
+  var overlay=document.getElementById('mobileMenu');
+  var close=document.getElementById('menuClose');
+  var back=document.getElementById('backdrop');
+  function open(){document.body.classList.add('menu-open');overlay.classList.add('open');btn.setAttribute('aria-expanded','true');}
+  function shut(){document.body.classList.remove('menu-open');overlay.classList.remove('open');btn.setAttribute('aria-expanded','false');}
+  if(btn) btn.addEventListener('click',function(){document.body.classList.contains('menu-open')?shut():open();});
+  if(close) close.addEventListener('click',shut);
+  if(back) back.addEventListener('click',shut);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape') shut();});
+
+  /* --- Category Pills --- */
+  var cats=document.querySelectorAll('[data-cat]');
+  cats.forEach(function(c){c.addEventListener('click',function(e){e.preventDefault();cats.forEach(function(x){x.classList.remove('active');});c.classList.add('active');});});
+
+  /* --- Sticky header color on scroll --- */
+  var hdr=document.getElementById('masthead');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>60) hdr.style.boxShadow='0 4px 16px rgba(0,0,0,.1)';
+    else hdr.style.boxShadow='0 2px 8px rgba(0,0,0,.06)';
+  });
+})();
+</script>
+</body>
+</html>

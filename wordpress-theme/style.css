@@ -1,0 +1,26 @@
+/*
+Theme Name: Dakingo Flavor
+Theme URI: https://example.com/dakingo-flavor
+Author: Dakingo
+Author URI: https://example.com
+Description: A vibrant, warm WordPress theme for restaurants and food businesses. Features bold red accents, modern typography, rounded cards, and WooCommerce integration.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.5
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: dakingo-flavor
+Tags: food-and-drink, e-commerce, woocommerce, custom-menu, custom-logo, featured-images, translation-ready
+*/
+
+/* Base reset only — all styles in assets/css/main.css */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+}

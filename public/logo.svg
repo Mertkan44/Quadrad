@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 92" role="img" aria-labelledby="quadradLogoTitle quadradLogoDesc">
+  <title id="quadradLogoTitle">Quadrad logo placeholder</title>
+  <desc id="quadradLogoDesc">A green geometric mark with the word Quadrad.</desc>
+  <defs>
+    <linearGradient id="quadradGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#67c58b"/>
+      <stop offset="100%" stop-color="#1f7a4d"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(6 10)">
+    <rect x="0" y="0" width="68" height="68" rx="18" fill="#eef8f1"/>
+    <path d="M14 34c0-11.05 8.95-20 20-20h20v20c0 11.05-8.95 20-20 20H14Z" fill="url(#quadradGradient)"/>
+    <path d="M34 14c11.05 0 20 8.95 20 20v20H34c-11.05 0-20-8.95-20-20V14Z" fill="none" stroke="#165b39" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="47" cy="21" r="4" fill="#eef8f1"/>
+  </g>
+  <g fill="#1e293b">
+    <text x="92" y="43" font-family="'Avenir Next', Avenir, 'Segoe UI', sans-serif" font-size="36" font-weight="700" letter-spacing="-1.2">Quadrad</text>
+    <text x="94" y="63" font-family="'Avenir Next', Avenir, 'Segoe UI', sans-serif" font-size="11" font-weight="600" letter-spacing="1.5" fill="#4b5563">MEDICAL SYSTEMS PARTNER</text>
+  </g>
+</svg>
