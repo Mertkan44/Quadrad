@@ -1,8 +1,7 @@
 "use client";
 import React, { createContext, useContext, useState } from 'react';
 
-// Yeni dillerin tip tanımlaması
-export type Lang = 'en' | 'tr' | 'de' | 'es' | 'ru';
+export type Lang = 'en' | 'bg';
 
 interface LanguageContextType {
   lang: Lang;

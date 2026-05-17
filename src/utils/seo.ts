@@ -150,7 +150,7 @@ export function getOrganizationStructuredData() {
       "@type": "Organization",
       name: SITE_NAME,
       url: SITE_URL,
-      logo: absoluteUrl("/logo.svg"),
+      logo: absoluteUrl("/quadrad-logo.png"),
       email: "contact@quadrad.bg",
       telephone: "+90 543 441 99 92",
       contactPoint: [
@@ -160,7 +160,7 @@ export function getOrganizationStructuredData() {
           email: "contact@quadrad.bg",
           telephone: "+90 543 441 99 92",
           areaServed: ["TR", "EU", "Middle East"],
-          availableLanguage: ["en", "tr", "de", "es", "ru"],
+          availableLanguage: ["en", "bg"],
         },
       ],
       address: {
@@ -176,7 +176,7 @@ export function getOrganizationStructuredData() {
       "@type": "WebSite",
       name: SITE_NAME,
       url: SITE_URL,
-      inLanguage: ["en", "tr", "de", "es", "ru"],
+      inLanguage: ["en", "bg"],
     },
   ];
 }

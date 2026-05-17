@@ -38,7 +38,7 @@ const Header = () => {
     { name: t.contact, href: "/contact" },
   ];
 
-  const langs: Lang[] = ["en", "tr", "de", "es", "ru"];
+  const langs: Lang[] = ["en", "bg"];
 
   const toggleSubMenu = useCallback((menuName: string) => {
     setMobileSubMenu((prev) => (prev === menuName ? null : menuName));
@@ -51,7 +51,7 @@ const Header = () => {
   return (
     <header className="fixed w-full z-[100] pt-4 md:pt-10 px-5 md:px-6 transition-all duration-500">
       <nav className={`mx-auto max-w-[1440px] flex justify-between items-center border border-black/5 transition-all duration-300 ${isScrolled ? "bg-white/95 backdrop-blur-md shadow-lg py-3 lg:py-6 px-6 md:px-10 rounded-full lg:scale-[0.95] scale-100" : "bg-white py-4 lg:py-7 px-6 md:px-12 rounded-full shadow-md lg:scale-100 scale-100"}`}>
-        <Link href="/" className="z-[110] cursor-pointer block"><Image src="/logo.svg" alt="Logo" width={140} height={40} className="w-auto h-8 md:h-12" priority /></Link>
+        <Link href="/" className="z-[110] cursor-pointer block"><Image src="/quadrad-logo.png" alt="Quadrad logo" width={155} height={45} className="w-auto h-8 md:h-12" priority /></Link>
 
         {/* Masaüstü Menü */}
         <div className="hidden md:flex items-center gap-10">
@@ -103,7 +103,7 @@ const Header = () => {
           {/* Mobil Menü Header */}
           <div className="h-[100px] flex items-center justify-between px-6 border-b border-slate-100/50">
             <Link href="/" onClick={() => setIsOpen(false)} className="block">
-              <Image src="/logo.svg" alt="Logo" width={140} height={40} className="w-auto h-8" priority />
+              <Image src="/quadrad-logo.png" alt="Quadrad logo" width={155} height={45} className="w-auto h-8" priority />
             </Link>
             <button className="p-2 text-[#1e293b]" onClick={() => setIsOpen(false)}>
               <div className="space-y-1.5">

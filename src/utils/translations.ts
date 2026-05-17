@@ -1,4 +1,4 @@
-export const translations = {
+const baseTranslations = {
   en: {
     nav: { solutions: "Solutions", serviceSolutions: "Service Solutions", installDismantling: "Installation / Dismantling", installation: "Installation", dismantling: "Dismantling", salesRental: "Sales & Rental", veterinary: "Veterinary", medicalDevices: "Medical Devices", parts: "Parts", about: "About", contact: "Contact", btn: "Get in touch", privacy: "Privacy Policy" },
     hero: { title1: "Your Provider of", title2: "High Quality", title3: "Medical Solutions", desc: "Providing high-end diagnostic equipment and technical services for healthcare facilities across Turkey and globally.", btn: "Our Services" },
@@ -82,7 +82,7 @@ export const translations = {
       title: "Service Solutions",
       mr: {
         title: "Magnetic Resonance Service Solution",
-        items: ["Guidance & Consultancy for Site Planning and Preparation", "Noise control measurements", "RF room preparation, control & installation", "Device installation and dismantling services", "Magnet Shimming, Tuning & Image quality optimization", "Customized service contracts", "Service Level Agreements / Planned Maintenance Contracts", "On-Call Service", "Remote Access Services", "Application Traing", "Technical Training", "Coldhead and compressor repair & replacement", "Magnet quench recovery", "RF coil repair and refurbishment", "Magnetic Resonance (MR) transport", "MRI device evaluation and technical controls"]
+        items: ["Guidance & Consultancy for Site Planning and Preparation", "Noise control measurements", "RF room preparation, control & installation", "Device installation and dismantling services", "Magnet Shimming, Tuning & Image quality optimization", "Customized service contracts", "Service Level Agreements / Planned Maintenance Contracts", "On-Call Service", "Remote Access Services", "Application Training", "Technical Training", "Coldhead and compressor repair & replacement", "Magnet quench recovery", "RF coil repair and refurbishment", "Magnetic Resonance (MR) transport", "MRI device evaluation and technical controls"]
       },
       angio: {
         title: "Angio & X-Ray Solutions",
@@ -730,3 +730,226 @@ export const translations = {
     }
   },
 };
+
+export const translations = {
+  ...baseTranslations,
+  bg: {
+    ...baseTranslations.en,
+    nav: {
+      ...baseTranslations.en.nav,
+      solutions: "Решения",
+      serviceSolutions: "Сервизни решения",
+      installDismantling: "Монтаж / Демонтаж",
+      installation: "Монтаж",
+      dismantling: "Демонтаж",
+      salesRental: "Продажби и Наем",
+      veterinary: "Ветеринарна медицина",
+      medicalDevices: "Медицински изделия",
+      parts: "Резервни части",
+      about: "За нас",
+      contact: "Контакт",
+      btn: "Свържете се с нас",
+      privacy: "Политика за поверителност",
+    },
+    hero: {
+      ...baseTranslations.en.hero,
+      title1: "Вашият партньор за",
+      title2: "Качествени",
+      title3: "медицински решения",
+      desc: "Доставяме висок клас диагностично оборудване и технически услуги за здравни заведения в България, Европа и извън нея.",
+      btn: "Нашите услуги",
+    },
+    cards: {
+      c1: "Решения",
+      c2: "Продажби и Наем",
+      c3: "Резервни части",
+    },
+    stats: {
+      ...baseTranslations.en.stats,
+      title: "Над 20 години експертиза.",
+      desc: "Специализирани технически услуги, съобразени с вашето лечебно заведение.",
+      s1: "Проекти",
+      s2: "Клиенти",
+      s3: "Екип",
+      s4: "Държави",
+    },
+    partners: {
+      title: "Глобално присъствие",
+      desc: "С гордост обслужваме водещи здравни организации в тези региони.",
+    },
+    brands: {
+      ...baseTranslations.en.brands,
+      title: "Защо Quadrad?",
+      desc: "Три причини, поради които здравните заведения ни се доверяват.",
+      f1_title: "Бърза реакция",
+      f1_desc: "Достигаме до вашето лечебно заведение до 24 часа. Бърза мобилизация за монтаж, ремонт и поддръжка.",
+      f2_title: "ISO сертифицирани",
+      f2_desc: "Сертифицирани по ISO 9001, 14001, 45001 и EN ISO 13485 - качество и съответствие във всеки процес.",
+      f3_title: "Международен обхват",
+      f3_desc: "Активни в над 20 държави. От доставка до калибрация, подкрепяме здравни организации от край до край.",
+    },
+    comingSoon: {
+      title: "Очаквайте скоро",
+      desc: "Работим усилено, за да ви предложим тази услуга.",
+      back: "Обратно към началото",
+    },
+    aboutPage: {
+      ...baseTranslations.en.aboutPage,
+      hero: {
+        title: "За нас",
+        subtitle: "Изграждаме бъдещето на здравната инфраструктура.",
+      },
+      story: {
+        ...baseTranslations.en.aboutPage.story,
+        title: "Кои сме ние",
+      },
+      values: {
+        title: "Нашите основни ценности",
+        v1: "Почтеност",
+        v1d: "Прозрачност във всяко действие.",
+        v2: "Съвършенство",
+        v2d: "Отвъд стандартите.",
+        v3: "Иновации",
+        v3d: "Приемаме новото.",
+      },
+      certs: {
+        ...baseTranslations.en.aboutPage.certs,
+        title: "Нашата политика по качеството",
+        desc: "Ангажимент към международните стандарти за качество и екологична отговорност.",
+        certsTitle: "Нашите сертификати",
+        certsDesc: "Изтеглете и проверете нашите международни сертификати.",
+        viewCert: "Виж сертификата",
+      },
+    },
+    about: {
+      badge: "Опит",
+      sub: "Кои сме ние",
+      title: "Подкрепяме здравеопазването",
+      desc1: "Стратегически партньор в клиничното съвършенство.",
+      desc2: "Специализирани в монтаж и демонтаж на медицински системи.",
+      f1: "Експертиза",
+      f1d: "Сертифициран екип.",
+      f2: "Подкрепа",
+      f2d: "24/7 обслужване.",
+    },
+    contact: {
+      ...baseTranslations.en.contact,
+      title1: "Нека започнем",
+      title2: "разговор.",
+      desc: "Свържете се с нас за технически въпроси.",
+      email: "Имейл",
+      visit: "Адрес",
+      f_name: "Име",
+      f_mail: "Имейл",
+      f_subj: "Тема",
+      f_msg: "Съобщение",
+      btn: "Изпрати",
+      form_title: "Свържете се с нас.",
+      btn_dept: "Свържете се с отдел",
+      dept: {
+        t_title: "Техническа поддръжка",
+        t_desc: "Експертна помощ за всякакви проблеми с медицинско оборудване.",
+        s_title: "Продажби и Наем",
+        s_desc: "Персонализирани решения и гъвкави наемни опции.",
+        l_title: "Логистика",
+        l_desc: "Сигурен транспорт и глобално проследяване на доставките.",
+      },
+      office: {
+        title: "Офис информация",
+        loc: "Локация",
+        mail: "Имейл",
+        supp: "24/7 Поддръжка",
+      },
+      faq: {
+        title: "Често задавани въпроси",
+        q1: "Кои региони обслужвате?",
+        a1: "Основно обслужваме България, Европа и международни проекти при заявка.",
+        q2: "Колко време отнема демонтажът?",
+        a2: "В зависимост от сложността на медицинската система обикновено отнема между 2 и 5 работни дни.",
+        q3: "Включена ли е застраховка в логистиката?",
+        a3: "Да, всички наши транспортни и логистични услуги включват цялостна застраховка за медицинско оборудване.",
+      },
+    },
+    cookie: {
+      text: "Използваме бисквитки, за да ви осигурим най-доброто изживяване на нашия уебсайт. С продължаването на разглеждането се съгласявате с използването на бисквитки.",
+      accept: "Приемам всички",
+      decline: "Отказ",
+    },
+    footer: {
+      desc: "Техническо съвършенство в медицинските решения.",
+      t1: "Решения",
+      t2: "Компания",
+      t3: "Поддръжка",
+      support: "На разположение 24/7.",
+      copy: "© 2025 Quadrad. Всички права запазени.",
+    },
+    servicePage: {
+      ...baseTranslations.en.servicePage,
+      title: "Сервизни решения",
+      mr: {
+        ...baseTranslations.en.servicePage.mr,
+        title: "Сервизни решения за магнитен резонанс",
+      },
+      angio: {
+        ...baseTranslations.en.servicePage.angio,
+        title: "Ангио и Рентген решения",
+      },
+      ct: {
+        ...baseTranslations.en.servicePage.ct,
+        title: "Сервизни решения за компютърна томография (CT)",
+      },
+      integrated: {
+        ...baseTranslations.en.servicePage.integrated,
+        title: "Интегрирано управление на сервиза",
+        desc: "Quadrad Healthcare Solutions предлага интегрирано сервизно управление, включително поддръжка, ремонт, логистика, резервни части и 24/7 намеса.",
+      },
+      nuclear: {
+        ...baseTranslations.en.servicePage.nuclear,
+        title: "Решения за нуклеарна медицина",
+      },
+    },
+    privacyPage: {
+      badge: "Поверителност",
+      title: "Политика за поверителност",
+      subtitle: "Тази страница обяснява как Quadrad Healthcare Solutions обработва информацията за контакт, бисквитките и данните за използване на уебсайта.",
+      s1_title: "Каква информация събираме",
+      s1_body: "Можем да събираме информацията, която предоставяте чрез контактни форми, имейл кореспонденция и заявки за обслужване, включително име, фирма, имейл адрес, телефонен номер и съдържание на съобщението.",
+      s2_title: "Как използваме вашата информация",
+      s2_body: "Използваме подадената информация, за да отговаряме на запитвания, да подготвяме сервизни предложения, да координираме техническа поддръжка, да подобряваме комуникацията с клиентите и да поддържаме сигурността и производителността на нашия уебсайт.",
+      s3_title: "Бисквитки",
+      s3_body: "Нашият уебсайт използва бисквитки и подобни технологии, за да запомни вашите предпочитания за съгласие, да подобри използваемостта и да разбере общите модели на взаимодействие със сайта. Можете да управлявате бисквитките през настройките на браузъра си.",
+      s4_title: "Споделяне на данни",
+      s4_body: "Не продаваме лични данни. Информация може да бъде споделяна с доверени доставчици на услуги само когато е необходимо за хостване на уебсайта, поддръжка на инфраструктурата или предоставяне на поисканите услуги и само при подходящи гаранции за поверителност.",
+      s5_title: "Контакт",
+      s5_body: "За въпроси относно поверителността, обработката на данни или заявки, свързани с вашата информация, моля свържете се с нас на contact@quadrad.bg или посетете страницата ни за контакти.",
+      contactBtn: "Свържете се с нас",
+    },
+    installPage: {
+      ...baseTranslations.en.installPage,
+      title: "Монтаж и Демонтаж",
+      subtitle: "Професионални решения за управление на проекти за медицински образни системи.",
+      services: {
+        installation: {
+          ...baseTranslations.en.installPage.services.installation,
+          title: "Монтаж и Демонтаж",
+          desc: "Експертни услуги по монтаж и демонтаж за всички водещи марки медицинска образна техника.",
+        },
+        logistics: {
+          ...baseTranslations.en.installPage.services.logistics,
+          title: "Логистика и Транспорт",
+          desc: "Специализиран транспорт и обработка на чувствително медицинско оборудване.",
+        },
+        planning: {
+          ...baseTranslations.en.installPage.services.planning,
+          title: "Планиране на обекта и строителство",
+          desc: "Цялостна подготовка на обекта и архитектурно планиране за образни отделения.",
+        },
+        rf: {
+          ...baseTranslations.en.installPage.services.rf,
+          title: "RF екраниращи решения",
+          desc: "Разширен монтаж на RF кабини и екраниране за MRI безопасност и интегритет на сигнала.",
+        },
+      },
+    },
+  },
+} as const;

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState, FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageContext";
@@ -56,6 +56,27 @@ const AnimatedNumber: React.FC<{ value: string }> = ({ value }) => {
 export default function Home() {
   const { lang } = useLanguage();
   const t = translations[lang];
+  const isBulgarian = lang === "bg";
+
+  const [formState, setFormState] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    setFormState("sending");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      if (!res.ok) throw new Error();
+      setFormState("success");
+      setFormData({ name: "", email: "", subject: "", message: "" });
+    } catch {
+      setFormState("error");
+    }
+  };
 
   const cards = [
     { title: t.cards.c1, img: "/img-solutions.jpg", href: "/service-solutions" },
@@ -77,7 +98,7 @@ export default function Home() {
 
   return (
     <div className="relative min-h-screen bg-[#fdfbf7] overflow-x-hidden">
-      <div className="absolute top-0 left-0 z-0 h-[70vh] w-full overflow-hidden lg:hidden">
+      <div className="absolute top-0 left-0 z-0 h-[72vh] w-full overflow-hidden lg:hidden">
         <Image
           src="/hero-poster.jpg"
           alt="Quadrad Healthcare Solutions hero"
@@ -86,8 +107,9 @@ export default function Home() {
           sizes="100vw"
           className="object-cover"
         />
-        <div className="absolute inset-0 z-10 bg-black/40" />
-        <div className="absolute bottom-0 left-0 right-0 z-20 h-[30vh] bg-gradient-to-t from-[#fdfbf7] via-[#fdfbf7] via-50% to-transparent pointer-events-none" />
+        <div className="absolute inset-0 z-10 bg-gradient-to-b from-black/50 via-black/35 to-black/20" />
+        <div className="absolute inset-0 z-10 bg-gradient-to-r from-black/45 via-black/15 to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 z-20 h-[34vh] bg-gradient-to-t from-[#fdfbf7] via-[#fdfbf7]/96 via-40% to-transparent pointer-events-none" />
       </div>
 
       <div className="absolute top-0 right-0 z-0 hidden h-[85vh] w-[60%] lg:block">
@@ -103,26 +125,30 @@ export default function Home() {
         <div className="absolute bottom-0 left-0 right-0 z-10 h-[450px] bg-gradient-to-t from-[#fdfbf7] via-[#fdfbf7]/90 via-15% to-transparent" />
       </div>
 
-      <div className="container relative z-30 mx-auto px-6 pb-12 pt-36 lg:flex lg:min-h-[85vh] lg:items-center lg:pb-0 lg:pt-0">
-        <div className="mt-20 flex w-full flex-col items-start text-left lg:w-1/2">
+      <div className="container relative z-30 mx-auto px-6 pb-12 pt-36 lg:flex lg:min-h-[85vh] lg:items-center lg:pb-0 lg:pt-20 xl:pt-24">
+        <div className={`flex w-full flex-col items-start pt-8 text-left sm:pt-10 lg:pt-0 ${isBulgarian ? "lg:w-[60%]" : "lg:w-[52%]"}`}>
           <FadeIn>
-            <h1 className="mb-6 text-5xl font-black leading-[1] tracking-tighter text-white sm:text-6xl md:text-[64px] md:leading-[1] lg:text-[#1e293b]">
-              {t.hero.title1}
-              <br />
-              <span className="text-[#67c58b] lg:text-[#1f7a4d]">{t.hero.title2}</span>
-              <br />
-              {t.hero.title3}
+            <h1
+              className={`mb-5 font-black tracking-tight text-white [text-shadow:0_8px_24px_rgba(0,0,0,0.2)] sm:mb-6 lg:text-[#1e293b] lg:[text-shadow:none] ${
+                isBulgarian
+                  ? "text-[2.4rem] leading-[1.08] sm:text-[3rem] sm:leading-[1.05] md:text-[42px] lg:text-[48px] xl:text-[56px]"
+                  : "text-[2.75rem] leading-[1.02] sm:text-[3.4rem] md:text-[52px] lg:text-[58px] xl:text-[66px]"
+              }`}
+            >
+              <span className="block">{t.hero.title1}</span>
+              <span className="block text-[#67c58b] lg:text-[#1f7a4d]">{t.hero.title2}</span>
+              <span className="block">{t.hero.title3}</span>
             </h1>
           </FadeIn>
           <FadeIn delay={200}>
-            <p className="mb-8 max-w-lg text-lg font-medium leading-relaxed text-[#67c58b] md:text-[19px] lg:text-slate-500">
+            <p className="mb-8 max-w-md text-base font-medium leading-relaxed text-[#1e293b] sm:text-lg lg:max-w-lg lg:text-[19px] lg:text-slate-500">
               {t.hero.desc}
             </p>
           </FadeIn>
           <FadeIn delay={400}>
             <Link
               href="/service-solutions"
-              className="group flex items-center gap-3 rounded-2xl bg-[#1f7a4d] px-10 py-5 text-lg font-bold text-white shadow-2xl transition-all hover:bg-[#1e293b]"
+              className="group flex items-center gap-3 rounded-2xl bg-[#1f7a4d] px-8 py-4 text-base font-bold text-white shadow-2xl transition-all hover:bg-[#1e293b] sm:px-10 sm:py-5 sm:text-lg"
             >
               {t.hero.btn}
               <svg
@@ -389,34 +415,56 @@ export default function Home() {
               </div>
               <div className="w-full lg:w-1/2">
                 <FadeIn delay={200}>
-                  <form className="space-y-6">
+                  <form className="space-y-6" onSubmit={handleSubmit}>
                     <div className="grid grid-cols-1 gap-6 text-left md:grid-cols-2">
                       <input
                         type="text"
                         placeholder={t.contact.f_name}
+                        required
+                        value={formData.name}
+                        onChange={(e) => setFormData((p) => ({ ...p, name: e.target.value }))}
                         className="w-full rounded-2xl border border-white/10 bg-white/5 px-6 py-4 text-white outline-none focus:border-[#67c58b]"
                       />
                       <input
                         type="email"
                         placeholder={t.contact.f_mail}
+                        required
+                        value={formData.email}
+                        onChange={(e) => setFormData((p) => ({ ...p, email: e.target.value }))}
                         className="w-full rounded-2xl border border-white/10 bg-white/5 px-6 py-4 text-white outline-none focus:border-[#67c58b]"
                       />
                     </div>
                     <input
                       type="text"
                       placeholder={t.contact.f_subj}
+                      value={formData.subject}
+                      onChange={(e) => setFormData((p) => ({ ...p, subject: e.target.value }))}
                       className="w-full rounded-2xl border border-white/10 bg-white/5 px-6 py-4 text-white outline-none focus:border-[#67c58b]"
                     />
                     <textarea
                       placeholder={t.contact.f_msg}
                       rows={4}
+                      required
+                      value={formData.message}
+                      onChange={(e) => setFormData((p) => ({ ...p, message: e.target.value }))}
                       className="w-full resize-none rounded-2xl border border-white/10 bg-white/5 px-6 py-4 text-left text-white outline-none focus:border-[#67c58b]"
                     />
+                    {formState === "success" && (
+                      <p className="rounded-2xl bg-[#1f7a4d]/20 px-6 py-4 text-sm font-bold text-[#67c58b]">
+                        ✓ Your message has been sent. We will get back to you shortly.
+                      </p>
+                    )}
+                    {formState === "error" && (
+                      <p className="rounded-2xl bg-red-500/10 px-6 py-4 text-sm font-bold text-red-400">
+                        Something went wrong. Please try again or email us directly.
+                      </p>
+                    )}
                     <button
                       type="submit"
-                      className="w-full transform rounded-2xl bg-[#1f7a4d] py-5 font-bold text-white shadow-xl transition-all hover:-translate-y-1 hover:bg-[#67c58b]"
+                      disabled={formState === "sending"}
+                      className="w-full transform rounded-2xl bg-[#1f7a4d] py-5 font-bold text-white shadow-xl transition-all hover:-translate-y-1 hover:bg-[#67c58b] disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0"
                     >
-                      {t.contact.btn}
+                      {formState === "sending" ? "Sending…" : t.contact.btn}
                     </button>
                   </form>
                 </FadeIn>

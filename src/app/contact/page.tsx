@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useState, FormEvent } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/components/LanguageContext";
 import { translations } from "@/utils/translations";
@@ -8,6 +8,26 @@ import FadeIn from "@/components/FadeIn";
 export default function ContactPage() {
   const { lang } = useLanguage();
   const t = translations[lang as keyof typeof translations];
+
+  const [formState, setFormState] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    setFormState("sending");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      if (!res.ok) throw new Error();
+      setFormState("success");
+      setFormData({ name: "", email: "", subject: "", message: "" });
+    } catch {
+      setFormState("error");
+    }
+  };
 
   return (
     <div className="min-h-screen bg-[#fdfbf7]">
@@ -63,15 +83,25 @@ export default function ContactPage() {
             <div className="w-full lg:w-3/5 p-10 md:p-20">
               <FadeIn>
                 <h2 className="text-4xl md:text-5xl font-black text-white mb-8 tracking-tighter">{t.contact.form_title}</h2>
-                <form className="space-y-6">
+                <form className="space-y-6" onSubmit={handleSubmit}>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <input type="text" placeholder={t.contact.f_name} className="bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white outline-none focus:border-[#67c58b] transition-all" />
-                    <input type="email" placeholder={t.contact.f_mail} className="bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white outline-none focus:border-[#67c58b] transition-all" />
+                    <input type="text" required placeholder={t.contact.f_name} value={formData.name} onChange={(e) => setFormData((p) => ({ ...p, name: e.target.value }))} className="bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white outline-none focus:border-[#67c58b] transition-all" />
+                    <input type="email" required placeholder={t.contact.f_mail} value={formData.email} onChange={(e) => setFormData((p) => ({ ...p, email: e.target.value }))} className="bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white outline-none focus:border-[#67c58b] transition-all" />
                   </div>
-                  <input type="text" placeholder={t.contact.f_subj} className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white outline-none focus:border-[#67c58b] transition-all" />
-                  <textarea rows={5} placeholder={t.contact.f_msg} className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white outline-none focus:border-[#67c58b] transition-all resize-none"></textarea>
-                  <button className="bg-[#1f7a4d] hover:bg-[#67c58b] text-white font-black py-5 px-12 rounded-2xl shadow-xl transition-all transform hover:-translate-y-1">
-                    {t.contact.btn}
+                  <input type="text" placeholder={t.contact.f_subj} value={formData.subject} onChange={(e) => setFormData((p) => ({ ...p, subject: e.target.value }))} className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white outline-none focus:border-[#67c58b] transition-all" />
+                  <textarea rows={5} required placeholder={t.contact.f_msg} value={formData.message} onChange={(e) => setFormData((p) => ({ ...p, message: e.target.value }))} className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white outline-none focus:border-[#67c58b] transition-all resize-none"></textarea>
+                  {formState === "success" && (
+                    <p className="rounded-2xl bg-[#1f7a4d]/30 px-6 py-4 text-sm font-bold text-[#67c58b]">
+                      ✓ Your message has been sent. We will get back to you shortly.
+                    </p>
+                  )}
+                  {formState === "error" && (
+                    <p className="rounded-2xl bg-red-500/10 px-6 py-4 text-sm font-bold text-red-400">
+                      Something went wrong. Please try again or email us directly.
+                    </p>
+                  )}
+                  <button type="submit" disabled={formState === "sending"} className="bg-[#1f7a4d] hover:bg-[#67c58b] text-white font-black py-5 px-12 rounded-2xl shadow-xl transition-all transform hover:-translate-y-1 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0">
+                    {formState === "sending" ? "Sending…" : t.contact.btn}
                   </button>
                 </form>
               </FadeIn>
