@@ -86,13 +86,13 @@ export default function Footer() {
                         </h4>
                         <p className="text-slate-400 mb-4 italic">{t.footer.support}</p>
                         <p className="text-[#67c58b] font-black text-xl leading-none mb-3">
-                            +90 543 441 99 92
+                            +359 883 985 000
                         </p>
                         <a
-                            href="mailto:contact@quadrad.bg"
+                            href="mailto:sales@quadrad.bg"
                             className="text-slate-400 hover:text-[#67c58b] transition-colors text-sm"
                         >
-                            contact@quadrad.bg
+                            sales@quadrad.bg
                         </a>
                     </div>
                 </div>

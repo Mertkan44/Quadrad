@@ -407,7 +407,7 @@ export default function Home() {
                         <p className="mb-1 text-xs font-bold uppercase tracking-widest text-slate-500">
                           {t.contact.email}
                         </p>
-                        <p className="text-lg font-bold text-white">contact@quadrad.bg</p>
+                        <p className="text-lg font-bold text-white">sales@quadrad.bg</p>
                       </div>
                     </div>
                   </div>

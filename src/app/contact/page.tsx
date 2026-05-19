@@ -114,15 +114,15 @@ export default function ContactPage() {
                 <div className="space-y-10">
                   <div>
                     <p className="text-white/60 font-bold uppercase tracking-widest text-xs mb-2">{t.contact.office?.loc}</p>
-                    <p className="text-xl font-bold">Orhangazi mh. 1646 sk. No:42 Esenyurt/İstanbul</p>
+                    <p className="text-xl font-bold">Petko Karavelov Street 36, Plovdiv 4000, Bulgaria</p>
                   </div>
                   <div>
                     <p className="text-white/60 font-bold uppercase tracking-widest text-xs mb-2">{t.contact.office?.mail}</p>
-                    <p className="text-xl font-bold">contact@quadrad.bg</p>
+                    <p className="text-xl font-bold">sales@quadrad.bg</p>
                   </div>
                   <div>
                     <p className="text-white/60 font-bold uppercase tracking-widest text-xs mb-2">{t.contact.office?.supp}</p>
-                    <p className="text-xl font-bold">+90 543 441 99 92</p>
+                    <p className="text-xl font-bold">+359 883 985 000</p>
                   </div>
                 </div>
               </FadeIn>
@@ -153,7 +153,7 @@ export default function ContactPage() {
       </section>
 
       {/* WHATSAPP BUTTON */}
-      <Link href="https://wa.me/905434419992" target="_blank" className="fixed bottom-8 right-8 z-50 group">
+      <Link href="https://wa.me/359883985000" target="_blank" className="fixed bottom-8 right-8 z-50 group">
         <span className="absolute -inset-2 rounded-full bg-green-500/20 animate-ping"></span>
         <div className="bg-[#25D366] hover:bg-[#128C7E] w-16 h-16 rounded-full flex items-center justify-center text-white shadow-2xl transition-all transform hover:scale-110 relative z-10">
           <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">

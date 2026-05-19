@@ -115,7 +115,7 @@ const baseTranslations = {
       s4_title: "Data Sharing",
       s4_body: "We do not sell personal data. Information may be shared with trusted service providers only when required to host the website, maintain infrastructure, or deliver requested services, and only under appropriate confidentiality safeguards.",
       s5_title: "Contact",
-      s5_body: "For questions about privacy, data handling, or requests related to your information, please contact us at contact@quadrad.bg or visit our contact page.",
+      s5_body: "For questions about privacy, data handling, or requests related to your information, please contact us at sales@quadrad.bg or visit our contact page.",
       contactBtn: "Contact Us"
     },
     installPage: {
@@ -261,7 +261,7 @@ const baseTranslations = {
       s4_title: "Veri Paylaşımı",
       s4_body: "Kişisel verileri satmıyoruz. Bilgiler; yalnızca web sitesini barındırmak, altyapıyı sürdürmek veya talep edilen hizmetleri sunmak için gerekli olduğunda ve yalnızca uygun gizlilik güvenceleri kapsamında güvenilir hizmet sağlayıcılarla paylaşılabilir.",
       s5_title: "İletişim",
-      s5_body: "Gizlilik, veri işleme veya bilgilerinizle ilgili talepler hakkında sorularınız için contact@quadrad.bg adresinden bize ulaşabilir veya iletişim sayfamızı ziyaret edebilirsiniz.",
+      s5_body: "Gizlilik, veri işleme veya bilgilerinizle ilgili talepler hakkında sorularınız için sales@quadrad.bg adresinden bize ulaşabilir veya iletişim sayfamızı ziyaret edebilirsiniz.",
       contactBtn: "İletişime Geç"
     },
     installPage: {
@@ -407,7 +407,7 @@ const baseTranslations = {
       s4_title: "Datenweitergabe",
       s4_body: "Wir verkaufen keine personenbezogenen Daten. Informationen können nur dann an vertrauenswürdige Dienstleister weitergegeben werden, wenn dies zum Betrieb der Website, zur Infrastrukturpflege oder zur Erbringung angeforderter Dienste erforderlich ist, und nur unter angemessenen Vertraulichkeitsschutzmaßnahmen.",
       s5_title: "Kontakt",
-      s5_body: "Für Fragen zum Datenschutz, zur Datenverarbeitung oder zu Anfragen bezüglich Ihrer Daten wenden Sie sich bitte an contact@quadrad.bg oder besuchen Sie unsere Kontaktseite.",
+      s5_body: "Für Fragen zum Datenschutz, zur Datenverarbeitung oder zu Anfragen bezüglich Ihrer Daten wenden Sie sich bitte an sales@quadrad.bg oder besuchen Sie unsere Kontaktseite.",
       contactBtn: "Kontakt aufnehmen"
     },
     installPage: {
@@ -553,7 +553,7 @@ const baseTranslations = {
       s4_title: "Compartición de Datos",
       s4_body: "No vendemos datos personales. La información puede compartirse con proveedores de servicios de confianza solo cuando sea necesario para alojar el sitio web, mantener la infraestructura o prestar los servicios solicitados, y solo bajo las debidas salvaguardias de confidencialidad.",
       s5_title: "Contacto",
-      s5_body: "Para preguntas sobre privacidad, manejo de datos o solicitudes relacionadas con su información, contáctenos en contact@quadrad.bg o visite nuestra página de contacto.",
+      s5_body: "Para preguntas sobre privacidad, manejo de datos o solicitudes relacionadas con su información, contáctenos en sales@quadrad.bg o visite nuestra página de contacto.",
       contactBtn: "Contáctanos"
     },
     installPage: {
@@ -699,7 +699,7 @@ const baseTranslations = {
       s4_title: "Передача данных",
       s4_body: "Мы не продаём персональные данные. Информация может быть передана надёжным поставщикам услуг только в случае необходимости для размещения веб-сайта, обслуживания инфраструктуры или предоставления запрошенных услуг, и только при наличии надлежащих гарантий конфиденциальности.",
       s5_title: "Контакт",
-      s5_body: "По вопросам конфиденциальности, обработки данных или запросам, связанным с вашей информацией, пожалуйста, свяжитесь с нами по адресу contact@quadrad.bg или посетите нашу страницу контактов.",
+      s5_body: "По вопросам конфиденциальности, обработки данных или запросам, связанным с вашей информацией, пожалуйста, свяжитесь с нами по адресу sales@quadrad.bg или посетите нашу страницу контактов.",
       contactBtn: "Связаться с нами"
     },
     installPage: {
@@ -921,7 +921,7 @@ export const translations = {
       s4_title: "Споделяне на данни",
       s4_body: "Не продаваме лични данни. Информация може да бъде споделяна с доверени доставчици на услуги само когато е необходимо за хостване на уебсайта, поддръжка на инфраструктурата или предоставяне на поисканите услуги и само при подходящи гаранции за поверителност.",
       s5_title: "Контакт",
-      s5_body: "За въпроси относно поверителността, обработката на данни или заявки, свързани с вашата информация, моля свържете се с нас на contact@quadrad.bg или посетете страницата ни за контакти.",
+      s5_body: "За въпроси относно поверителността, обработката на данни или заявки, свързани с вашата информация, моля свържете се с нас на sales@quadrad.bg или посетете страницата ни за контакти.",
       contactBtn: "Свържете се с нас",
     },
     installPage: {
