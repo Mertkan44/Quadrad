@@ -71,9 +71,8 @@ const baseTranslations = {
       office: { title: "Office Info", loc: "Location", mail: "Email", supp: "24/7 Support" },
       faq: {
         title: "Frequently Asked Questions",
-        q1: "What regions do you serve?", a1: "We primarily serve Turkey and globally, handling installations upon request.",
-        q2: "How long does a dismantling process take?", a2: "Depending on the complexity of the medical system (CT, MRI, etc.), it typically takes between 2 to 5 business days.",
-        q3: "Is insurance included in logistics?", a3: "Yes, all our transportation and logistics services include comprehensive insurance for medical high-end devices."
+        q1: "What regions do you serve?", a1: "We serve globally, handling installations upon request.",
+        q2: "Is insurance included in logistics?", a2: "Yes, all our transportation and logistics services include comprehensive insurance for medical high-end devices."
       }
     },
     cookie: { text: "We use cookies to ensure you get the best experience on our website. By continuing to browse, you agree to our use of cookies.", accept: "Accept All", decline: "Decline" },
@@ -217,9 +216,8 @@ const baseTranslations = {
       office: { title: "Ofis Bilgileri", loc: "Konum", mail: "E-posta", supp: "7/24 Destek" },
       faq: {
         title: "Sıkça Sorulan Sorular",
-        q1: "Hangi bölgelere hizmet veriyorsunuz?", a1: "Öncelikle Türkiye ve Dünya genelinde hizmet veriyoruz, talep üzerine küresel kurulumları da gerçekleştiriyoruz.",
-        q2: "Söküm işlemi ne kadar sürer?", a2: "Tıbbi sistemin (BT, MR vb.) karmaşıklığına bağlı olarak genellikle 2 ila 5 iş günü sürer.",
-        q3: "Lojistiğe sigorta dahil mi?", a3: "Evet, tüm nakliye ve lojistik hizmetlerimiz, üst düzey tıbbi cihazlar için kapsamlı sigortayı içerir."
+        q1: "Hangi bölgelere hizmet veriyorsunuz?", a1: "Dünya genelinde hizmet veriyoruz, talep üzerine kurulumları da gerçekleştiriyoruz.",
+        q2: "Lojistiğe sigorta dahil mi?", a2: "Evet, tüm nakliye ve lojistik hizmetlerimiz, üst düzey tıbbi cihazlar için kapsamlı sigortayı içerir."
       }
     },
     cookie: { text: "Web sitemizde size en iyi deneyimi sunmak için çerezleri kullanıyoruz. Gezinmeye devam ederek çerez kullanımımızı kabul etmiş olursunuz.", accept: "Kabul Et", decline: "Reddet" },
@@ -363,9 +361,8 @@ const baseTranslations = {
       office: { title: "Büroinfo", loc: "Standort", mail: "E-Mail", supp: "24/7 Support" },
       faq: {
         title: "Häufig gestellte Fragen",
-        q1: "Welche Regionen bedienen Sie?", a1: "Wir bedienen hauptsächlich die Türkei und weltweit, führen aber auf Anfrage auch globale Installationen durch.",
-        q2: "Wie lange dauert ein Abbau?", a2: "Je nach Komplexität des medizinischen Systems (CT, MRT usw.) dauert es in der Regel zwischen 2 und 5 Werktagen.",
-        q3: "Ist eine Versicherung in der Logistik enthalten?", a3: "Ja, alle unsere Transport- und Logistikdienstleistungen beinhalten eine umfassende Versicherung für hochwertige medizinische Geräte."
+        q1: "Welche Regionen bedienen Sie?", a1: "Wir bedienen Kunden weltweit und führen auf Anfrage Installationen durch.",
+        q2: "Ist eine Versicherung in der Logistik enthalten?", a2: "Ja, alle unsere Transport- und Logistikdienstleistungen beinhalten eine umfassende Versicherung für hochwertige medizinische Geräte."
       }
     },
     cookie: { text: "Wir verwenden Cookies, um Ihnen das beste Erlebnis auf unserer Website zu bieten. Durch die weitere Nutzung stimmen Sie unserer Verwendung von Cookies zu.", accept: "Akzeptieren", decline: "Ablehnen" },
@@ -509,9 +506,8 @@ const baseTranslations = {
       office: { title: "Información de la oficina", loc: "Ubicación", mail: "Correo electrónico", supp: "Soporte 24/7" },
       faq: {
         title: "Preguntas frecuentes",
-        q1: "¿Qué regiones atienden?", a1: "Servimos principalmente a Turquía y a nivel mundial, gestionando instalaciones globales bajo pedido.",
-        q2: "¿Cuánto dura un desmontaje?", a2: "Dependiendo de la complejidad del sistema médico (TC, resonancia magnética, etc.), suele tardar entre 2 y 5 días laborables.",
-        q3: "¿El seguro está incluido en la logística?", a3: "Sí, todos nuestros servicios de transporte y logística incluyen un seguro a todo riesgo para dispositivos médicos de alta gama."
+        q1: "¿Qué regiones atienden?", a1: "Servimos a clientes a nivel mundial, gestionando instalaciones bajo pedido.",
+        q2: "¿El seguro está incluido en la logística?", a2: "Sí, todos nuestros servicios de transporte y logística incluyen un seguro a todo riesgo para dispositivos médicos de alta gama."
       }
     },
     cookie: { text: "Utilizamos cookies para asegurarnos de que obtenga la mejor experiencia en nuestro sitio web. Al continuar navegando, acepta nuestro uso de cookies.", accept: "Aceptar", decline: "Rechazar" },
@@ -655,9 +651,8 @@ const baseTranslations = {
       office: { title: "Информация об офисе", loc: "Местоположение", mail: "Электронная почта", supp: "Круглосуточная поддержка" },
       faq: {
         title: "Часто задаваемые вопросы",
-        q1: "Какие регионы вы обслуживаете?", a1: "В основном мы обслуживаем Турцию и весь мир, но по запросу выполняем глобальные установки.",
-        q2: "Сколько времени занимает демонтаж?", a2: "В зависимости от сложности медицинской системы (КТ, МРТ и т. д.), это обычно занимает от 2 до 5 рабочих дней.",
-        q3: "Включена ли страховка в логистику?", a3: "Да, все наши транспортные и логистические услуги включают полное страхование дорогостоящего медицинского оборудования."
+        q1: "Какие регионы вы обслуживаете?", a1: "Мы обслуживаем клиентов по всему миру, выполняя установки по запросу.",
+        q2: "Включена ли страховка в логистику?", a2: "Да, все наши транспортные и логистические услуги включают полное страхование дорогостоящего медицинского оборудования."
       }
     },
     cookie: { text: "Мы используем файлы cookie, чтобы обеспечить вам лучший опыт на нашем веб-сайте. Продолжая просматривать, вы соглашаетесь с нашим использованием файлов cookie.", accept: "Принять", decline: "Отклонить" },
@@ -863,11 +858,9 @@ export const translations = {
       faq: {
         title: "Често задавани въпроси",
         q1: "Кои региони обслужвате?",
-        a1: "Основно обслужваме България, Европа и международни проекти при заявка.",
-        q2: "Колко време отнема демонтажът?",
-        a2: "В зависимост от сложността на медицинската система обикновено отнема между 2 и 5 работни дни.",
-        q3: "Включена ли е застраховка в логистиката?",
-        a3: "Да, всички наши транспортни и логистични услуги включват цялостна застраховка за медицинско оборудване.",
+        a1: "Обслужваме клиенти по целия свят, извършвайки инсталации при заявка.",
+        q2: "Включена ли е застраховка в логистиката?",
+        a2: "Да, всички наши транспортни и логистични услуги включват цялостна застраховка за медицинско оборудване.",
       },
     },
     cookie: {

@@ -139,8 +139,7 @@ export default function ContactPage() {
             <div className="space-y-6">
               {[
                 { q: t.contact.faq?.q1, a: t.contact.faq?.a1 },
-                { q: t.contact.faq?.q2, a: t.contact.faq?.a2 },
-                { q: t.contact.faq?.q3, a: t.contact.faq?.a3 }
+                { q: t.contact.faq?.q2, a: t.contact.faq?.a2 }
               ].map((faq, i) => (
                 <div key={i} className="bg-white p-8 rounded-[30px] shadow-sm border border-slate-100">
                   <h4 className="font-bold text-[#1e293b] mb-3 text-lg">{faq.q}</h4>
